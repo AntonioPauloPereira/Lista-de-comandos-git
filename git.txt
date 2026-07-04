@@ -1,0 +1,55 @@
+# ==========================================
+# Git Local - Configuração e Fluxo Básico
+# ==========================================
+
+git config --global user.name "Seu Nome"
+git config --global user.email "seu@email.com"  # Corrigido (estava user.name duplicado)
+git config --list                             # Lista as configurações atuais
+
+git init                                      # Inicializa um repositório local
+git status                                    # Mostra o estado dos arquivos (modified, untracked...)
+git add <arquivo>                             # Prepara um arquivo específico (Staging)
+git add .                                     # Prepara TODOS os arquivos novos/modificados
+
+# Commit
+git commit -m "Mensagem"                      # Grava as alterações que estão no Staging
+git commit -am "Mensagem"                     # Atalho: Adiciona (add) e faz o commit de arquivos já rastreados
+
+# ==========================================
+# GitHub - Conectando ao Repositório Remoto
+# ==========================================
+
+# 1. Crie o repositório no GitHub e copie o link (.git)
+git remote add origin <link-do-repositorio>   # Vincula o repositório local ao remoto
+git remote -v                                 # [Adição] Verifica os links remotos configurados
+
+# ==========================================
+# GitHub - Branches (Ramos de Trabalho)
+# ==========================================
+
+git branch -M main                            # Renomeia a branch principal para 'main'
+git branch                                    # Lista as branches locais (a com * é a atual)
+git branch -a                                 # [Adição] Lista as branches locais E remotas
+
+# Criando e Mudando de Branch
+git checkout -b "nova-branch"                 # Cria e muda para a nova branch
+# OU (Mais moderno): git switch -c "nova-branch"
+
+git checkout main                             # Muda para uma branch existente
+# OU (Mais moderno): git switch main
+
+# Enviando para o GitHub
+git push -u origin main                       # Envia a main e define como padrão (-u ou --set-upstream)
+git push -u origin "nova-branch"              # Corrigido: Cria e envia a nova branch para o remoto
+
+# Fusão (Merge)
+# (Passo 1: Vá para a branch que vai RECEBER as alterações, ex: git checkout main)
+git merge "nova-branch"                       # Une a 'nova-branch' à branch atual
+
+# ==========================================
+# Sincronização e Atualização Local
+# ==========================================
+
+git clone <link-do-repo>                      # Clona um repositório existente para sua máquina
+git pull origin main                          # [Adição] Baixa as novidades do GitHub e atualiza seu código local
+git fetch                                     # [Adição] Baixa as novidades do remoto, mas NÃO aplica no seu código
